@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/ishidawataru/sctp v0.0.0-20251114114122-19ddcbc6aae2
 	github.com/omec-project/ngap/v2 v2.1.11
-	github.com/omec-project/util v1.10.3
+	github.com/omec-project/util v1.10.4
 	github.com/urfave/cli/v3 v3.14.0
 	github.com/vishvananda/netlink v1.3.1
 	github.com/wmnsk/go-gtp v0.8.12
