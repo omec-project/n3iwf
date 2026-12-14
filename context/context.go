@@ -100,7 +100,7 @@ func (n3iwfCtx *N3IWFContext) NewN3iwfRanUe() *N3IWFRanUe {
 		return nil
 	}
 	n3iwfRanUe := &N3IWFRanUe{
-		RanUeSharedCtx: RanUeSharedCtx{N3iwfCtx: n3iwfCtx},
+		N3iwfCtx: n3iwfCtx,
 	}
 	n3iwfRanUe.init(ranUeNgapId)
 	n3iwfCtx.RanUePool.Store(ranUeNgapId, n3iwfRanUe)

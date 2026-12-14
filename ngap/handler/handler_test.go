@@ -128,9 +128,9 @@ func expectErrorIndication(t *testing.T, conn *sctp.SCTPConn, ranUeNgapId, amfUe
 }
 
 func rememberHalfOpenUe(amf *context.N3IWFAMF, ranUeNgapId int64) {
-	context.N3IWFSelf().RememberReleasedRanUe(&context.N3IWFRanUe{RanUeSharedCtx: context.RanUeSharedCtx{
+	context.N3IWFSelf().RememberReleasedRanUe(&context.N3IWFRanUe{
 		RanUeNgapId: ranUeNgapId, AmfUeNgapId: context.AmfUeNgapIdUnspecified, AMF: amf,
-	}})
+	})
 }
 
 // A UE expired while half-open (no AMF UE NGAP ID yet) and the AMF's first reply is an Initial
@@ -228,9 +228,9 @@ func TestPDUSessionResourceReleaseCommandForReleasedRanUeSendsErrorIndication(t 
 func TestLoadRanUeOfAmfRejectsOtherAmf(t *testing.T) {
 	amfA, amfB := &context.N3IWFAMF{}, &context.N3IWFAMF{}
 	const id = int64(9001)
-	ue := &context.N3IWFRanUe{RanUeSharedCtx: context.RanUeSharedCtx{
+	ue := &context.N3IWFRanUe{
 		RanUeNgapId: id, AmfUeNgapId: context.AmfUeNgapIdUnspecified, AMF: amfA,
-	}}
+	}
 	context.N3IWFSelf().RanUePool.Store(id, ue)
 	t.Cleanup(func() { context.N3IWFSelf().RanUePool.Delete(id) })
 

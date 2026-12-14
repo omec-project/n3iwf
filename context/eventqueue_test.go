@@ -44,9 +44,9 @@ func TestReleasedRanUeLookups(t *testing.T) {
 	amfA, amfB := &N3IWFAMF{}, &N3IWFAMF{}
 
 	// Released before the AMF UE NGAP ID was known: the ID pair supplies it
-	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{
+	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{
 		RanUeNgapId: 1, AmfUeNgapId: AmfUeNgapIdUnspecified, AMF: amfA,
-	}})
+	})
 	if n3iwfCtx.TakeReleasedRanUeByIdPair(amfB, 1, 10) != nil {
 		t.Error("another AMF must not consume the entry")
 	}
@@ -59,8 +59,8 @@ func TestReleasedRanUeLookups(t *testing.T) {
 	}
 
 	// The same AMF UE NGAP ID used by two AMFs
-	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{RanUeNgapId: 2, AmfUeNgapId: 20, AMF: amfA}})
-	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{RanUeNgapId: 3, AmfUeNgapId: 20, AMF: amfB}})
+	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeNgapId: 2, AmfUeNgapId: 20, AMF: amfA})
+	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeNgapId: 3, AmfUeNgapId: 20, AMF: amfB})
 	if got := n3iwfCtx.TakeReleasedRanUeByAmfUeNgapId(amfB, 20); got == nil || got.RanUeNgapId != 3 {
 		t.Fatalf("lookup must return the requesting AMF's UE: %+v", got)
 	}
@@ -69,7 +69,7 @@ func TestReleasedRanUeLookups(t *testing.T) {
 	}
 
 	// A pair that contradicts the stored AMF UE NGAP ID does not match
-	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{RanUeNgapId: 4, AmfUeNgapId: 40, AMF: amfA}})
+	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeNgapId: 4, AmfUeNgapId: 40, AMF: amfA})
 	if n3iwfCtx.TakeReleasedRanUeByIdPair(amfA, 4, 41) != nil {
 		t.Error("a pair with a different AMF UE NGAP ID must not match")
 	}
@@ -78,7 +78,7 @@ func TestReleasedRanUeLookups(t *testing.T) {
 func TestReleasedRanUeIsBounded(t *testing.T) {
 	n3iwfCtx := &N3IWFContext{}
 	for i := range int64(maxReleasedRanUe + 10) {
-		n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{RanUeNgapId: 100 + i, AmfUeNgapId: 1000 + i}})
+		n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeNgapId: 100 + i, AmfUeNgapId: 1000 + i})
 	}
 	if got := len(n3iwfCtx.releasedRanUe); got > maxReleasedRanUe {
 		t.Errorf("retained %d entries, limit is %d", got, maxReleasedRanUe)

@@ -201,11 +201,9 @@ func SetupIPsecXfrmi(xfrmIfaceName, parentIfaceName string, xfrmIfaceId uint32, 
 
 	// ip link add <xfrmIfaceName> type xfrm dev <parent.Attrs().Name> if_id <xfrmIfaceId>
 	link := &netlink.Xfrmi{
-		LinkAttrs: netlink.LinkAttrs{
-			Name:        xfrmIfaceName,
-			ParentIndex: parent.Attrs().Index,
-		},
-		Ifid: xfrmIfaceId,
+		Name:        xfrmIfaceName,
+		ParentIndex: parent.Attrs().Index,
+		Ifid:        xfrmIfaceId,
 	}
 
 	if err = netlink.LinkAdd(link); err != nil {
