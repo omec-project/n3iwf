@@ -12,9 +12,9 @@ import (
 func TestReleasedRanUeAmfOnlyLookupSkipsUnknownId(t *testing.T) {
 	n3iwfCtx := &N3IWFContext{}
 	amf := &N3IWFAMF{}
-	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{
+	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{
 		RanUeNgapId: 1, AmfUeNgapId: AmfUeNgapIdUnspecified, AMF: amf,
-	}})
+	})
 	if got := n3iwfCtx.TakeReleasedRanUeByAmfUeNgapId(amf, AmfUeNgapIdUnspecified); got != nil {
 		t.Fatalf("an entry without an AMF UE NGAP ID must not match the sentinel value: %+v", got)
 	}
@@ -26,13 +26,13 @@ func TestReleasedRanUeAmfOnlyLookupSkipsUnknownId(t *testing.T) {
 func TestTakeReleasedRanUeAwaitingAmfUeNgapId(t *testing.T) {
 	n3iwfCtx := &N3IWFContext{}
 	amfA, amfB := &N3IWFAMF{}, &N3IWFAMF{}
-	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{
+	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{
 		RanUeNgapId: 1, AmfUeNgapId: AmfUeNgapIdUnspecified, AMF: amfA,
-	}})
+	})
 	// A Release Request was already sent for this one, so its Release Command is still expected
-	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{
+	n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{
 		RanUeNgapId: 3, AmfUeNgapId: 30, AMF: amfA,
-	}})
+	})
 
 	if n3iwfCtx.TakeReleasedRanUeAwaitingAmfUeNgapId(amfB, 1) != nil {
 		t.Error("another AMF must not match")
@@ -60,7 +60,7 @@ func TestTakeReleasedRanUeAwaitingAmfUeNgapId(t *testing.T) {
 func TestFindUeByAmfUeNgapIDIgnoresUnassigned(t *testing.T) {
 	amf := &N3IWFAMF{}
 	amf.init("", nil)
-	ue := &N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{RanUeNgapId: 1, AmfUeNgapId: AmfUeNgapIdUnspecified}}
+	ue := &N3IWFRanUe{RanUeNgapId: 1, AmfUeNgapId: AmfUeNgapIdUnspecified}
 	amf.AttachRanUe(ue)
 	if got := amf.FindUeByAmfUeNgapID(AmfUeNgapIdUnspecified); got != nil {
 		t.Errorf("a UE without an AMF UE NGAP ID must not be found by the sentinel: %+v", got)
@@ -94,7 +94,7 @@ func TestMaximumAmfUeNgapIdIsAssignable(t *testing.T) {
 
 	amf := &N3IWFAMF{}
 	amf.init("", nil)
-	ue := &N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{RanUeNgapId: 1, AmfUeNgapId: maxAmfUeNgapId}}
+	ue := &N3IWFRanUe{RanUeNgapId: 1, AmfUeNgapId: maxAmfUeNgapId}
 	amf.AttachRanUe(ue)
 	if got := amf.FindUeByAmfUeNgapID(maxAmfUeNgapId); got != RanUe(ue) {
 		t.Errorf("a UE holding the maximum AMF UE NGAP ID must be found, got %v", got)
@@ -116,9 +116,9 @@ func TestPurgeReleasedRanUeOnNgReset(t *testing.T) {
 	n3iwfCtx := &N3IWFContext{}
 	amfA, amfB := &N3IWFAMF{}, &N3IWFAMF{}
 	remember := func(amf *N3IWFAMF, ranId, amfId int64) {
-		n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{RanUeSharedCtx: RanUeSharedCtx{
+		n3iwfCtx.RememberReleasedRanUe(&N3IWFRanUe{
 			RanUeNgapId: ranId, AmfUeNgapId: amfId, AMF: amf,
-		}})
+		})
 	}
 
 	// Full reset drops only the entries of the resetting AMF

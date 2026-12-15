@@ -311,10 +311,7 @@ func validateIPv4Packet(packet []byte) (string, error) {
 
 	if payloadLen > 0 {
 		result.WriteString("Payload (first 64 bytes):\n")
-		dumpLen := payloadLen
-		if dumpLen > 64 {
-			dumpLen = 64
-		}
+		dumpLen := min(payloadLen, 64)
 		result.WriteString(hexDump(packet[headerLen:headerLen+dumpLen], headerLen))
 	}
 
@@ -344,7 +341,7 @@ func hexDump(data []byte, offset int) string {
 		fmt.Fprintf(&result, "  %04x: ", offset+i)
 
 		// Hex values
-		for j := 0; j < 16; j++ {
+		for j := range 16 {
 			if i+j < len(data) {
 				fmt.Fprintf(&result, "%02x ", data[i+j])
 			} else {

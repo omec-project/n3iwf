@@ -62,7 +62,7 @@ func listenAndServe(wg *sync.WaitGroup) {
 		logger.NWuCPLog.Infof("accepted UE from %+v", conn.RemoteAddr())
 
 		n3iwfCtx := context.N3IWFSelf()
-		ueIP := strings.SplitN(conn.RemoteAddr().String(), ":", 2)[0]
+		ueIP, _, _ := strings.Cut(conn.RemoteAddr().String(), ":")
 		ikeUe, ok := n3iwfCtx.AllocatedUEIPAddressLoad(ueIP)
 		if !ok {
 			logger.NWuCPLog.Errorf("UE context not found for peer %+v", ueIP)

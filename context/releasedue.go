@@ -31,17 +31,15 @@ func (n3iwfCtx *N3IWFContext) RememberReleasedRanUe(ranUe RanUe) {
 	shared := ranUe.GetSharedCtx()
 
 	stub := &N3IWFRanUe{
-		RanUeSharedCtx: RanUeSharedCtx{
-			PduSessionList: make(map[int64]*PDUSession),
-			N3iwfCtx:       n3iwfCtx,
-			AMF:            shared.AMF,
-			IPAddrv4:       shared.IPAddrv4,
-			IPAddrv6:       shared.IPAddrv6,
-			AmfUeNgapId:    shared.AmfUeNgapId,
-			RanUeNgapId:    shared.RanUeNgapId,
-			PortNumber:     shared.PortNumber,
-			UeCtxRelState:  UeCtxRelStateOngoing,
-		},
+		PduSessionList: make(map[int64]*PDUSession),
+		N3iwfCtx:       n3iwfCtx,
+		AMF:            shared.AMF,
+		IPAddrv4:       shared.IPAddrv4,
+		IPAddrv6:       shared.IPAddrv6,
+		AmfUeNgapId:    shared.AmfUeNgapId,
+		RanUeNgapId:    shared.RanUeNgapId,
+		PortNumber:     shared.PortNumber,
+		UeCtxRelState:  UeCtxRelStateOngoing,
 	}
 
 	n3iwfCtx.releasedRanUeMu.Lock()
