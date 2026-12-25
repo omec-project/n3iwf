@@ -99,7 +99,7 @@ make test
 ```
 
 ## License and Notice
-- See [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) for license details.
+- See [`LICENSE`](LICENSE) for license details.
 - See [`NOTICE.txt`](NOTICE.txt) for attribution and notices.
 
 ## Reach out to us through
